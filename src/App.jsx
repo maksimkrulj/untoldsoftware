@@ -11,7 +11,7 @@ import Cursor from './components/ui/Cursor';
 import PrivacyPolicy from './pages/PolicyPage';
 import TermsOfService from './pages/TermsPage';
 import WebApps from './pages/WebApps';
-import MobileApps from './pages/MobileApps';
+import PitchDecks from './pages/PitchDecks';
 import WebsitesPage from './pages/WebsitesPage';
 import DesignPage from './pages/DesignPage';
 import AboutPage from './pages/AboutPage';
@@ -42,10 +42,10 @@ export default function App() {
       <Route path="/" element={<Home />} />
       <Route path="/privacy" element={<PrivacyPolicy />} />
       <Route path="/terms" element={<TermsOfService />} />
-      <Route path="/web-applications" element={<WebApps />} />
-      <Route path="/mobile-apps" element={<MobileApps />} />
-      <Route path="/websites" element={<WebsitesPage />} />
-      <Route path="/ui-ux-design" element={<DesignPage />} />
+      <Route path="/mvp-development" element={<WebApps />} />
+      <Route path="/pitch-decks" element={<PitchDecks />} />
+      <Route path="/launch-websites" element={<WebsitesPage />} />
+      <Route path="/product-design" element={<DesignPage />} />
       <Route path="/about" element={<AboutPage />} />
       <Route path="/work" element={<WorkPage />} />
       <Route path="/process" element={<ProcessPage />} />

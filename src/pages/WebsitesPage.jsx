@@ -2,12 +2,12 @@ import { Link } from 'react-router-dom';
 import PageWrapper from './PageWrapper';
 
 const capabilities = [
-  { title: 'Marketing & Landing Pages', desc: 'High-converting pages built for campaigns, launches, and lead gen.' },
-  { title: 'Corporate Websites', desc: 'Professional multi-page sites that build trust and communicate brand.' },
-  { title: 'Portfolio & Personal Brands', desc: 'Standout personal sites for creatives, founders, and professionals.' },
-  { title: 'CMS-powered Sites', desc: 'Headless CMS integration so your team can update content without code.' },
-  { title: 'SEO-optimised Pages', desc: 'Fast load times, semantic markup, and metadata done right from day one.' },
-  { title: 'Interactive Experiences', desc: 'Scroll animations, 3D elements, and micro-interactions that wow visitors.' },
+  { title: "Launch & Waitlist Pages", desc: "High-converting pages built for product launches, Product Hunt and early-access campaigns." },
+  { title: "Investor-ready Sites", desc: "A credible company presence that supports your raise." },
+  { title: "Interactive Experiences", desc: "Scroll animation, 3D and micro-interactions that make visitors remember you." },
+  { title: "CMS-powered Sites", desc: "Headless CMS integration so your team can update content without code." },
+  { title: "SEO & Performance", desc: "Fast load times, semantic markup and metadata done right from day one." },
+  { title: "Analytics & Conversion", desc: "Tracking and funnels in place so you learn from the first visitor." },
 ];
 
 const stack = ['React', 'Next.js', 'Astro', 'Tailwind CSS', 'Framer Motion', 'Sanity', 'Contentful', 'Vercel'];
@@ -20,18 +20,15 @@ export default function WebsitesPage() {
           Services
         </span>
         <h1 className="font-bold tracking-tight" style={{ fontSize: 'clamp(2rem, 5vw, 3rem)' }}>
-          Websites
+          Launch Websites
         </h1>
         <p className="text-lg" style={{ color: 'rgba(255,255,255,0.5)' }}>
-          High-performance websites that make a lasting impression.
+          The front door for your launch and your fundraise.
         </p>
       </div>
 
       <p className="mb-14 leading-relaxed text-base" style={{ color: 'rgba(255,255,255,0.6)' }}>
-        We craft fast, beautiful, and conversion-focused websites for brands that want to stand out online.
-        Every pixel is intentional — from the layout and typography to the animations and loading speed.
-        Whether you need a simple landing page or a full multi-page corporate site, we deliver quality
-        that's immediately visible.
+        Your website is the first thing an investor, press contact or customer opens. We build fast, motion-rich launch sites that tell your story clearly and convert interest into waitlist sign-ups, demos and meetings.
       </p>
 
       <div className="flex flex-col gap-5 mb-14">
@@ -70,7 +67,7 @@ export default function WebsitesPage() {
         className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl text-sm font-semibold"
         style={{ background: '#fff', color: '#000' }}
       >
-        Start a project →
+        Book an intro call →
       </a>
     </PageWrapper>
   );

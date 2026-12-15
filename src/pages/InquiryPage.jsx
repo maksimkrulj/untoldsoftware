@@ -1,11 +1,12 @@
 import PageWrapper from './PageWrapper';
 
 const faqs = [
-  { q: 'How long does a typical project take?', a: "A marketing website usually takes 2–4 weeks. A web application or mobile app typically ranges from 6–16 weeks depending on scope. We'll give you a detailed timeline in the proposal." },
-  { q: 'What does it cost?', a: "Projects are priced based on scope, complexity, and timeline. We work with fixed-price proposals so you always know what you're paying before we start. Get in touch for a quote." },
-  { q: 'Do you work with startups?', a: "Yes — we work with early-stage startups through to established companies. If you have a clear idea and the budget to execute it properly, we'd love to hear from you." },
-  { q: 'Can you work with an existing codebase?', a: "Absolutely. We do code audits, feature additions, and full-scale refactors on existing projects. We'll assess the codebase first and give you an honest assessment." },
-  { q: 'Do you offer ongoing maintenance?', a: 'Yes. After launch we offer optional monthly retainers covering bug fixes, updates, and small feature additions. Ask about this in your initial inquiry.' },
+  { q: 'How long does an MVP take?', a: "Most MVPs take 6–12 weeks depending on scope. A pitch deck with financial model typically takes 2–4 weeks. You receive a detailed timeline in the proposal." },
+  { q: 'What does it cost?', a: "Engagements are fixed-price and scoped per project, so you know the cost before we start. They are priced for funded founders who want senior-level work. Get in touch for a quote." },
+  { q: 'Which startups do you work with?', a: "Pre-seed to Series A founders in Western Europe — Germany, the Netherlands, the UK, the Nordics, Switzerland and neighbouring markets — with a clear idea and the budget to execute it properly." },
+  { q: 'Who will actually work on my project?', a: "Maksim Krulj leads every engagement personally, supported by his team. There are no hand-offs to junior staff." },
+  { q: 'Do we own the code and the deck?', a: "Yes. On final payment, all code, designs and documents are yours." },
+  { q: 'Can you continue after launch?', a: "Yes. We offer optional monthly retainers covering new features, scaling and technical support." },
 ];
 
 export default function ContactPage() {
@@ -24,8 +25,8 @@ export default function ContactPage() {
       </div>
 
       <p className="mb-10 leading-relaxed text-base" style={{ color: 'rgba(255,255,255,0.6)' }}>
-        The best way to reach us is by email. Tell us about your project — what you're building, roughly
-        when you want to launch, and what your budget looks like. We'll get back to you within one business day.
+        The best way to reach us is by email. Tell us about your startup — what you're building, your stage,
+        when you want to launch or raise, and roughly what budget you have in mind. We'll get back to you within one business day.
       </p>
 
       <a

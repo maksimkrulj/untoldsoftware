@@ -14,25 +14,25 @@ const steps = [
     number: '01',
     title: 'Discovery',
     description:
-      'We start by understanding your business, goals, and users. A thorough discovery phase shapes everything that follows.',
+      'We pressure-test the idea, the market and the users, then lock scope and a fixed timeline before anything is built.',
   },
   {
     number: '02',
-    title: 'Design',
+    title: 'Design & Story',
     description:
-      'We craft pixel-perfect designs with attention to detail, ensuring every interaction feels natural and premium.',
+      'Product design and the pitch narrative are developed together, so what investors see is exactly what you will ship.',
   },
   {
     number: '03',
-    title: 'Development',
+    title: 'Build the MVP',
     description:
-      'Our engineers build with modern tech stacks, writing clean and maintainable code that scales with your business.',
+      'Weekly sprints on a staging environment you can open from day one, with clean, documented and scalable code.',
   },
   {
     number: '04',
-    title: 'Launch & Beyond',
+    title: 'Launch & Raise',
     description:
-      'We handle deployment, testing, and optimisation. After launch, we remain available for support and iterations.',
+      'Deployment, final deck, demo and data room. We stay on call through launch and your first investor meetings.',
   },
 ];
 
@@ -117,7 +117,7 @@ export default function Process() {
           </AnimatedContent>
           <div style={{ fontSize: 'clamp(1.75rem, 3.5vw, 3rem)', fontFamily: 'Inter, sans-serif' }}>
             <SplitText
-              text="A process designed for excellence."
+              text="From first call to first customers."
               tag="h2"
               className="font-bold tracking-tight text-white"
               splitType="words"

@@ -11,10 +11,10 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 const IS_MOB = window.innerWidth < 768;
 
 const stats = [
-  { value: '50+', label: 'Projects delivered', num: 50, suffix: '+' },
-  { value: '98%', label: 'Client satisfaction', num: 98, suffix: '%' },
-  { value: '5+', label: 'Years of experience', num: 5, suffix: '+' },
-  { value: '12', label: 'Expert team members', num: 12, suffix: '' },
+  { value: '8', label: 'Weeks, idea to MVP', num: 8, suffix: ' wks' },
+  { value: '100%', label: 'Code and IP are yours', num: 100, suffix: '%' },
+  { value: '2', label: 'Core offers: MVP & pitch deck', num: 2, suffix: '' },
+  { value: '1', label: 'Senior team, no hand-offs', num: 1, suffix: '' },
 ];
 
 export default function About() {
@@ -121,7 +121,7 @@ export default function About() {
               }}
             >
               <SplitText
-                text="We turn ideas into exceptional digital realities."
+                text="Founder-led. Senior by default."
                 tag="h2"
                 className="font-bold tracking-tight text-white"
                 splitType="chars"
@@ -136,16 +136,13 @@ export default function About() {
 
             <AnimatedContent distance={25} duration={0.8} delay={0.2} threshold={0.1}>
               <p className="leading-relaxed" style={{ color: 'rgba(255,255,255,0.5)', fontSize: '1rem' }}>
-                untold. is a boutique digital studio focused on crafting premium web and mobile products.
-                We combine strategic thinking with flawless execution — delivering products that are
-                as functional as they are beautiful.
+                untold. is the startup studio of Maksim Krulj, co-founder of sanemax d.o.o. in Banja Luka. We build MVPs and pitch decks for founders across Western Europe, combining full-stack engineering with a sharp eye for story and design.
               </p>
             </AnimatedContent>
 
             <AnimatedContent distance={25} duration={0.8} delay={0.3} threshold={0.1}>
               <p className="leading-relaxed" style={{ color: 'rgba(255,255,255,0.5)', fontSize: '1rem' }}>
-                Every project is a collaboration. We work closely with our clients to understand
-                their vision and translate it into experiences their users love.
+                Maksim leads a dedicated team and works directly with every client. No account managers and no hand-offs — the person who scopes your product is the one who builds it.
               </p>
             </AnimatedContent>
 

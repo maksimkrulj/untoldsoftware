@@ -2,12 +2,12 @@ import { Link } from 'react-router-dom';
 import PageWrapper from './PageWrapper';
 
 const capabilities = [
-  { title: 'UX Research & Strategy', desc: 'User interviews, competitor analysis, and flow mapping before a single pixel is placed.' },
-  { title: 'Wireframing & Prototyping', desc: 'Low and high-fidelity prototypes you can click through and test with real users.' },
-  { title: 'UI Design Systems', desc: 'Scalable component libraries with tokens, variants, and documentation for your team.' },
-  { title: 'Responsive Web Design', desc: 'Pixel-perfect designs that look great on every screen size and device.' },
-  { title: 'Mobile App Interfaces', desc: 'Native-feeling iOS and Android UI with platform-specific patterns and gestures.' },
-  { title: 'Brand & Visual Identity', desc: 'Logos, colour palettes, typography, and guidelines that define who you are.' },
+  { title: "Product Strategy & UX", desc: "User flows and prototypes validated with real users before a line of code is written." },
+  { title: "Interface Design", desc: "Clean, modern UI for web and mobile, designed in Figma and handed off to developers." },
+  { title: "Design Systems", desc: "Component libraries that let your team keep shipping without losing consistency." },
+  { title: "Brand & Visual Identity", desc: "Logo, typography, colour and guidelines for a brand that looks established from day one." },
+  { title: "Clickable Prototypes", desc: "Interactive demos for investor meetings, user testing and early sales." },
+  { title: "Motion & Interaction", desc: "Micro-interactions and animation that give the product a premium feel." },
 ];
 
 const tools = ['Figma', 'FigJam', 'Framer', 'Adobe Illustrator', 'Principle', 'Lottie'];
@@ -20,18 +20,15 @@ export default function DesignPage() {
           Services
         </span>
         <h1 className="font-bold tracking-tight" style={{ fontSize: 'clamp(2rem, 5vw, 3rem)' }}>
-          UI/UX Design
+          Product Design
         </h1>
         <p className="text-lg" style={{ color: 'rgba(255,255,255,0.5)' }}>
-          Design that works as good as it looks.
+          Design that makes the product look funded.
         </p>
       </div>
 
       <p className="mb-14 leading-relaxed text-base" style={{ color: 'rgba(255,255,255,0.6)' }}>
-        Great design isn't just about aesthetics — it's about clarity, flow, and how it feels to use.
-        We take a strategy-first approach to every design engagement, starting with understanding your
-        users and working outward to every detail of the interface. The result is a product that looks
-        premium and removes every point of friction for the people using it.
+        Investors and early customers judge a startup in seconds. We design the product and the brand around it — interfaces, design systems and visual identity — so what you show in the demo, the deck and the app store looks like a company that is already winning.
       </p>
 
       <div className="flex flex-col gap-5 mb-14">
@@ -70,7 +67,7 @@ export default function DesignPage() {
         className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl text-sm font-semibold"
         style={{ background: '#fff', color: '#000' }}
       >
-        Start a project →
+        Book an intro call →
       </a>
     </PageWrapper>
   );

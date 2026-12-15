@@ -2,12 +2,12 @@ import { Link } from 'react-router-dom';
 import PageWrapper from './PageWrapper';
 
 const capabilities = [
-  { title: 'SaaS Platforms', desc: 'Multi-tenant software products with auth, billing, and dashboards.' },
-  { title: 'Admin Dashboards & CRMs', desc: 'Internal tools that give your team full control over operations.' },
-  { title: 'E-commerce Solutions', desc: 'Custom storefronts, cart systems, and payment integrations.' },
-  { title: 'Progressive Web Apps', desc: 'Apps that work offline, install on any device, and load instantly.' },
-  { title: 'API Development', desc: 'RESTful and GraphQL APIs that power your frontend and mobile clients.' },
-  { title: 'Third-party Integrations', desc: 'Stripe, Twilio, SendGrid, Zapier — we connect your tools.' },
+  { title: "Full-stack MVPs", desc: "Auth, billing, dashboards and the core loop of your product, shipped in weeks, not quarters." },
+  { title: "SaaS Platforms", desc: "Multi-tenant products built to scale, with subscriptions, roles and admin tooling from day one." },
+  { title: "Mobile Apps", desc: "iOS and Android from one codebase, shipped through App Store and Google Play review." },
+  { title: "AI-powered Features", desc: "LLM workflows, copilots and automation integrated into real business processes." },
+  { title: "Integrations & APIs", desc: "Stripe, identity, CRMs, data providers and the third-party tools your product depends on." },
+  { title: "Due-diligence-ready Code", desc: "Documented, tested and owned by you, ready for investor and acquirer technical review." },
 ];
 
 const stack = ['React', 'Next.js', 'TypeScript', 'Node.js', 'PostgreSQL', 'Supabase', 'Prisma', 'GraphQL'];
@@ -20,21 +20,19 @@ export default function WebApps() {
           Services
         </span>
         <h1 className="font-bold tracking-tight" style={{ fontSize: 'clamp(2rem, 5vw, 3rem)' }}>
-          Web Applications
+          MVP Development
         </h1>
         <p className="text-lg" style={{ color: 'rgba(255,255,255,0.5)' }}>
-          Full-stack web applications built to scale.
+          From idea to a product investors can click.
         </p>
       </div>
 
       <p className="mb-14 leading-relaxed text-base" style={{ color: 'rgba(255,255,255,0.6)' }}>
-        We design and build custom web applications — from complex SaaS platforms to internal business tools.
-        Every app is engineered for performance, built to scale, and designed to be intuitive. Whether you need
-        an MVP in weeks or a production-ready platform, we handle the full stack from database to deployment.
+        We design and build MVPs for funded and pre-seed startups across Western Europe. A senior team takes your idea from validated problem to a production-grade first version — web, mobile or both — with clean architecture that survives the first hundred customers and the technical due diligence that comes with your next round.
       </p>
 
       <div className="flex flex-col gap-5 mb-14">
-        <h2 className="text-lg font-semibold text-white">What we build</h2>
+        <h2 className="text-lg font-semibold text-white">What we deliver</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {capabilities.map(c => (
             <div
@@ -69,7 +67,7 @@ export default function WebApps() {
         className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl text-sm font-semibold"
         style={{ background: '#fff', color: '#000' }}
       >
-        Start a project →
+        Book an intro call →
       </a>
     </PageWrapper>
   );

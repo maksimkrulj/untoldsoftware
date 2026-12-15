@@ -10,10 +10,10 @@ const IS_MOB = window.innerWidth < 768;
 
 const footerLinks = {
   Services: [
-    { label: 'Web Applications', href: '/web-applications', internal: true },
-    { label: 'Mobile Apps', href: '/mobile-apps', internal: true },
-    { label: 'Websites', href: '/websites', internal: true },
-    { label: 'UI/UX Design', href: '/ui-ux-design', internal: true },
+    { label: 'MVP Development', href: '/mvp-development', internal: true },
+    { label: 'Pitch Decks', href: '/pitch-decks', internal: true },
+    { label: 'Launch Websites', href: '/launch-websites', internal: true },
+    { label: 'Product Design', href: '/product-design', internal: true },
   ],
   Company: [
     { label: 'About', href: '/about', internal: true },
@@ -120,7 +120,7 @@ export default function Footer() {
               className="text-sm leading-relaxed max-w-xs"
               style={{ color: 'rgba(255,255,255,0.4)' }}
             >
-              A boutique digital studio crafting premium web and mobile products for ambitious brands.
+              MVPs and pitch decks for ambitious startups across Western Europe. Led by Maksim Krulj, co-founder of sanemax d.o.o.
             </p>
             <a
               href="mailto:hello@untoldsoftware.com"

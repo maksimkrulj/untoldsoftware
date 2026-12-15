@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
@@ -8,203 +8,139 @@ import SplitText from './ui/SplitText';
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const IS_MOB = window.innerWidth < 768;
-const IS_TOUCH = window.matchMedia('(pointer: coarse)').matches;
-const GAME_URL = `${import.meta.env.BASE_URL}game/index.html`;
-const POSTER_URL = `${import.meta.env.BASE_URL}game/poster.jpg`;
 
-const game = {
-  name: 'The Last Ember',
-  category: 'Browser Game',
-  description:
-    'A 3D action-adventure that runs right in your browser. Fight across tiny planets with a living blade, help the moon folk, and take on a boss on every world — built with three.js, with every model, sound and song generated in code.',
-  year: '2026',
-  tags: ['three.js', 'WebGL', 'Procedural audio', 'Desktop & mobile'],
-};
+const projects = [
+  {
+    name: 'Anamnezis',
+    url: 'https://anamnezis.com',
+    host: 'anamnezis.com',
+    category: 'AI SaaS',
+    year: '2025',
+    description:
+      'AI medical documentation that turns a doctor–patient conversation into a structured medical history in about 30 seconds. Speech-to-text, 24 medical specialties, PDF export, and apps for iOS, Android and web.',
+    role: 'Designed and built end to end by Maksim Krulj',
+    tags: ['AI', 'SaaS', 'iOS & Android', 'Speech-to-text'],
+  },
+  {
+    name: 'Althea Neuro & Longevity Care',
+    url: 'https://altheaneuro.com',
+    host: 'altheaneuro.com',
+    category: 'Healthcare · Web',
+    year: '2026',
+    description:
+      'The digital presence of a neurology and longevity clinic: specialist consultations, ultrasound, Doppler and EMNG diagnostics, with prevention programmes for stroke, cognitive health and migraine.',
+    role: 'Designed and built end to end by Maksim Krulj',
+    tags: ['Web', 'Healthcare'],
+  },
+];
 
-function PlayIcon() {
+function ArrowUpRight() {
   return (
-    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-      <path d="M5 3.5v11l9-5.5-9-5.5z" fill="currentColor" />
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+      <path d="M3 11L11 3M5 3h6v6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
 
-function GameCard() {
-  const [playing, setPlaying] = useState(false);
-  const frameRef = useRef(null);
-  const wrapRef = useRef(null);
-
-  // Pause the game when it scrolls out of view so it never runs in the background.
-  useEffect(() => {
-    if (!playing || !wrapRef.current) return undefined;
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.intersectionRatio < 0.25) {
-          try {
-            frameRef.current?.contentWindow?.game?.autoPause();
-          } catch {
-            /* frame not ready yet */
-          }
-        }
-      },
-      { threshold: [0, 0.25, 1] }
-    );
-    io.observe(wrapRef.current);
-    return () => io.disconnect();
-  }, [playing]);
-
-  const hideCursor = () => window.dispatchEvent(new Event('cursor:hide'));
-  const showCursor = () => window.dispatchEvent(new Event('cursor:show'));
-
-  // Phones: the game opens as its own full-screen page, so the card is a poster with the details below it.
-  if (IS_MOB || IS_TOUCH) {
-    return (
-      <div
-        className="w-full overflow-hidden rounded-2xl"
-        style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)' }}
-      >
-        <a href={`${GAME_URL}?from=site`} className="relative block w-full" style={{ aspectRatio: '16 / 9' }} aria-label={`Play ${game.name}`}>
-          <img src={POSTER_URL} alt={`${game.name} title screen`} className="absolute inset-0 w-full h-full object-cover" loading="lazy" />
-          <span
-            className="absolute inset-0 flex items-center justify-center"
-            style={{ background: 'radial-gradient(circle, rgba(0,0,0,0.05), rgba(0,0,0,0.45))' }}
-          >
-            <span
-              className="flex items-center justify-center rounded-full"
-              style={{ width: 64, height: 64, background: 'rgba(255,255,255,0.92)', color: '#000', boxShadow: '0 0 40px rgba(255,150,60,0.5)' }}
-            >
-              <PlayIcon />
-            </span>
-          </span>
-        </a>
-        <div className="p-5 flex flex-col gap-3">
-          <div className="flex flex-wrap items-center gap-2">
-            <span
-              className="text-xs px-3 py-1 rounded-lg font-medium"
-              style={{ background: 'rgba(255,255,255,0.08)', color: 'rgba(255,255,255,0.75)', border: '1px solid rgba(255,255,255,0.1)' }}
-            >
-              {game.category}
-            </span>
-            <span className="text-sm" style={{ color: 'rgba(255,255,255,0.4)' }}>
-              {game.year}
-            </span>
-          </div>
-          <h3 className="text-2xl font-bold tracking-tight text-white" style={{ fontFamily: 'Inter, sans-serif' }}>
-            {game.name}
-          </h3>
-          <p className="text-sm leading-relaxed" style={{ color: 'rgba(255,255,255,0.55)' }}>
-            {game.description}
-          </p>
-          <a
-            href={`${GAME_URL}?from=site`}
-            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold mt-1"
-            style={{ background: '#fff', color: '#000' }}
-          >
-            <PlayIcon />
-            Play now
-          </a>
-        </div>
-      </div>
-    );
-  }
-
+function ProjectCard({ project, index }) {
   return (
-    <div
-      ref={wrapRef}
-      className="relative w-full overflow-hidden rounded-2xl"
+    <a
+      href={project.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      data-project-card
+      className="group relative flex flex-col justify-between gap-10 rounded-2xl p-7 sm:p-9"
       style={{
-        aspectRatio: '16 / 9',
-        background: '#05030a',
+        minHeight: 380,
+        background: 'rgba(255,255,255,0.03)',
         border: '1px solid rgba(255,255,255,0.08)',
-        boxShadow: '0 30px 80px rgba(0,0,0,0.6)',
+        opacity: 0,
+        transition: 'background 0.4s, border-color 0.4s, transform 0.5s cubic-bezier(0.16,1,0.3,1)',
       }}
-      onMouseEnter={playing ? hideCursor : undefined}
-      onMouseLeave={playing ? showCursor : undefined}
+      onMouseEnter={e => {
+        e.currentTarget.style.background = 'rgba(255,255,255,0.06)';
+        e.currentTarget.style.borderColor = 'rgba(255,255,255,0.2)';
+        e.currentTarget.style.transform = 'translateY(-4px)';
+      }}
+      onMouseLeave={e => {
+        e.currentTarget.style.background = 'rgba(255,255,255,0.03)';
+        e.currentTarget.style.borderColor = 'rgba(255,255,255,0.08)';
+        e.currentTarget.style.transform = 'translateY(0)';
+      }}
     >
-      {playing ? (
-        <iframe
-          ref={frameRef}
-          src={GAME_URL}
-          title={game.name}
-          className="absolute inset-0 w-full h-full"
-          style={{ border: 0 }}
-          allow="fullscreen; autoplay; gamepad"
-          allowFullScreen
-        />
-      ) : (
-        <>
-          <img
-            src={POSTER_URL}
-            alt={`${game.name} title screen`}
-            className="absolute inset-0 w-full h-full object-cover"
-            loading="lazy"
-          />
-          <div
-            className="absolute inset-0"
-            style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.35) 45%, rgba(0,0,0,0.1) 100%)' }}
-          />
-          <div className="absolute left-0 right-0 bottom-0 p-5 sm:p-8 flex flex-col gap-4">
-            <div className="flex flex-wrap items-center gap-2">
-              <span
-                className="text-xs px-3 py-1 rounded-lg font-medium"
-                style={{ background: 'rgba(255,255,255,0.1)', color: 'rgba(255,255,255,0.8)', border: '1px solid rgba(255,255,255,0.12)' }}
-              >
-                {game.category}
-              </span>
-              <span className="text-sm" style={{ color: 'rgba(255,255,255,0.45)' }}>
-                {game.year}
-              </span>
-            </div>
-            <h3 className="text-2xl sm:text-4xl font-bold tracking-tight text-white" style={{ fontFamily: 'Inter, sans-serif' }}>
-              {game.name}
-            </h3>
-            <p className="text-sm sm:text-base leading-relaxed max-w-2xl" style={{ color: 'rgba(255,255,255,0.6)' }}>
-              {game.description}
-            </p>
-            <div className="flex flex-wrap items-center gap-3 pt-1">
-              <button
-                type="button"
-                onClick={() => setPlaying(true)}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold cursor-pointer"
-                style={{ background: '#fff', color: '#000' }}
-              >
-                <PlayIcon />
-                Play here
-              </button>
-              <a
-                href={`${GAME_URL}?from=site`}
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-medium"
-                style={{ color: 'rgba(255,255,255,0.75)', border: '1px solid rgba(255,255,255,0.18)' }}
-              >
-                Open full page
-                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                  <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </a>
-            </div>
-          </div>
-        </>
-      )}
-    </div>
+      <div className="flex items-start justify-between gap-4">
+        <span className="text-5xl font-extralight text-white" style={{ opacity: 0.18, fontVariantNumeric: 'tabular-nums' }}>
+          0{index + 1}
+        </span>
+        <span
+          className="flex items-center justify-center rounded-full"
+          style={{ width: 44, height: 44, border: '1px solid rgba(255,255,255,0.2)', color: '#fff' }}
+        >
+          <ArrowUpRight />
+        </span>
+      </div>
+
+      <div className="flex flex-col gap-4">
+        <div className="flex flex-wrap items-center gap-2">
+          <span
+            className="text-xs px-3 py-1 rounded-lg font-medium"
+            style={{ background: 'rgba(255,255,255,0.08)', color: 'rgba(255,255,255,0.75)', border: '1px solid rgba(255,255,255,0.1)' }}
+          >
+            {project.category}
+          </span>
+          <span className="text-sm" style={{ color: 'rgba(255,255,255,0.4)' }}>
+            {project.year}
+          </span>
+        </div>
+        <h3
+          className="text-2xl sm:text-3xl font-bold tracking-tight text-white"
+          style={{ fontFamily: 'Inter, sans-serif' }}
+        >
+          {project.name}
+        </h3>
+        <p className="text-sm leading-relaxed" style={{ color: 'rgba(255,255,255,0.55)' }}>
+          {project.description}
+        </p>
+        <p className="text-xs font-medium uppercase tracking-widest" style={{ color: 'rgba(255,255,255,0.4)' }}>
+          {project.role}
+        </p>
+        <div className="flex flex-wrap items-center gap-2 pt-1">
+          {project.tags.map(t => (
+            <span
+              key={t}
+              className="text-xs px-3 py-1 rounded-lg font-medium"
+              style={{ background: 'rgba(255,255,255,0.06)', color: 'rgba(255,255,255,0.5)', border: '1px solid rgba(255,255,255,0.08)' }}
+            >
+              {t}
+            </span>
+          ))}
+        </div>
+        <span className="text-sm font-medium text-white inline-flex items-center gap-2 pt-2">
+          {project.host}
+          <ArrowUpRight />
+        </span>
+      </div>
+    </a>
   );
 }
 
 export default function Work() {
   const sectionRef = useRef(null);
-  const cardRef = useRef(null);
+  const gridRef = useRef(null);
 
   useGSAP(
     () => {
+      const cards = gsap.utils.toArray('[data-project-card]', gridRef.current);
       ScrollTrigger.create({
-        trigger: cardRef.current,
+        trigger: gridRef.current,
         start: IS_MOB ? 'top 95%' : 'top 85%',
         once: true,
         onEnter: () => {
-          gsap.to(cardRef.current, {
-            clipPath: 'inset(0 0% 0 0 round 16px)',
-            duration: 1.0,
-            ease: 'power3.out',
-          });
+          gsap.fromTo(
+            cards,
+            { opacity: 0, y: 60 },
+            { opacity: 1, y: 0, duration: 1.1, ease: 'power3.out', stagger: 0.15 }
+          );
         },
       });
     },
@@ -214,7 +150,6 @@ export default function Work() {
   return (
     <section ref={sectionRef} id="work" className="relative w-full py-20 sm:py-28 px-4 sm:px-6 overflow-hidden">
       <div className="relative z-10 max-w-6xl mx-auto">
-        {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
           <div>
             <AnimatedContent distance={30} duration={0.8} threshold={0.1}>
@@ -227,7 +162,7 @@ export default function Work() {
             </AnimatedContent>
             <div style={{ fontSize: 'clamp(1.75rem, 3.5vw, 3rem)', fontFamily: 'Inter, sans-serif' }}>
               <SplitText
-                text="Play our latest project."
+                text="Products in the wild."
                 tag="h2"
                 className="font-bold tracking-tight text-white"
                 splitType="words"
@@ -252,7 +187,7 @@ export default function Work() {
                 gsap.to(e.currentTarget, { color: 'rgba(255,255,255,0.5)', x: 0, duration: 0.3 });
               }}
             >
-              Start your project
+              Book an intro call
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
                 <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
@@ -260,24 +195,10 @@ export default function Work() {
           </AnimatedContent>
         </div>
 
-        {/* The game */}
-        <div ref={cardRef} style={{ clipPath: 'inset(0 100% 0 0 round 16px)' }}>
-          <GameCard />
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2 mt-6">
-          {game.tags.map(t => (
-            <span
-              key={t}
-              className="text-xs px-3 py-1 rounded-lg font-medium"
-              style={{ background: 'rgba(255,255,255,0.06)', color: 'rgba(255,255,255,0.5)', border: '1px solid rgba(255,255,255,0.08)' }}
-            >
-              {t}
-            </span>
+        <div ref={gridRef} className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {projects.map((p, i) => (
+            <ProjectCard key={p.name} project={p} index={i} />
           ))}
-          <span className="text-xs ml-1" style={{ color: 'rgba(255,255,255,0.3)' }}>
-            {IS_TOUCH ? 'Best played with your phone turned sideways.' : 'Click the game, then use your keyboard and mouse.'}
-          </span>
         </div>
       </div>
     </section>

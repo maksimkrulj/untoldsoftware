@@ -2,10 +2,10 @@ import { Link } from 'react-router-dom';
 import PageWrapper from './PageWrapper';
 
 const values = [
-  { title: 'Quality over quantity', desc: 'We take on a limited number of projects at a time so every client gets our full attention.' },
-  { title: 'Honest communication', desc: 'No fluff, no overselling. We tell you what we can build, by when, and for how much.' },
-  { title: 'Long-term thinking', desc: 'We build products that can grow. Scalable architecture and clean code are non-negotiable.' },
-  { title: 'Design-first mindset', desc: 'Every project starts with design. How something looks and feels is just as important as how it works.' },
+  { title: "Senior-only work", desc: "Every engagement is led by experienced engineers. No juniors learning on your project." },
+  { title: "Honest communication", desc: "No fluff, no overselling. We say what we can build, by when and for how much." },
+  { title: "Built for due diligence", desc: "Clean architecture, documentation and ownership that stand up to investor scrutiny." },
+  { title: "Story and product together", desc: "A great product with a weak story does not raise, and the reverse does not last. We do both." },
 ];
 
 export default function AboutPage() {
@@ -19,20 +19,19 @@ export default function AboutPage() {
           About untold.
         </h1>
         <p className="text-lg" style={{ color: 'rgba(255,255,255,0.5)' }}>
-          A boutique studio built for ambitious brands.
+          The startup studio of Maksim Krulj.
         </p>
       </div>
 
       <p className="mb-8 leading-relaxed text-base" style={{ color: 'rgba(255,255,255,0.6)' }}>
-        untold. is a boutique digital studio focused on crafting premium web and mobile products.
-        We combine strategic thinking with flawless execution — delivering work that is as functional
-        as it is beautiful. We work with startups, scale-ups, and established brands who care deeply
-        about quality and want a team that does too.
+        untold. builds MVPs and pitch decks for startups across Western Europe. It is led by Maksim Krulj,
+        co-founder of sanemax d.o.o., a software company in Banja Luka that develops SaaS, mobile and AI products.
+        Maksim runs his own team, takes a small number of engagements at a time, and works with founders directly.
       </p>
 
       <p className="mb-14 leading-relaxed text-base" style={{ color: 'rgba(255,255,255,0.6)' }}>
-        Every project is a collaboration. We work closely with our clients to understand their vision,
-        their users, and their goals — then translate all of that into a digital product people love to use.
+        The goal is simple: get a founder from idea to a product and a story that investors take seriously,
+        without the agency overhead. Engineering, design and pitch work happen in one team and one conversation.
       </p>
 
       <div className="flex flex-col gap-5 mb-14">
@@ -62,7 +61,7 @@ export default function AboutPage() {
       >
         <div>
           <p className="text-sm font-semibold text-white mb-1">Ready to work together?</p>
-          <p className="text-sm" style={{ color: 'rgba(255,255,255,0.45)' }}>Tell us about your project.</p>
+          <p className="text-sm" style={{ color: 'rgba(255,255,255,0.45)' }}>Tell us about your startup.</p>
         </div>
         <a
           href="/#contact"

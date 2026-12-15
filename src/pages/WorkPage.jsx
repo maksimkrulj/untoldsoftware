@@ -2,12 +2,10 @@ import { Link } from 'react-router-dom';
 import PageWrapper from './PageWrapper';
 
 const categories = [
-  { label: 'SaaS Platforms', desc: 'Custom software products with dashboards, auth flows, and billing integrations.' },
-  { label: 'Mobile Applications', desc: 'React Native apps live on the App Store and Google Play.' },
-  { label: 'Marketing Websites', desc: 'High-converting sites for product launches, brands, and campaigns.' },
-  { label: 'E-commerce', desc: 'Custom storefronts with seamless checkout and inventory management.' },
-  { label: 'Internal Tools', desc: 'Dashboards and admin panels that simplify complex business operations.' },
-  { label: 'Brand & Design Systems', desc: 'Visual identities and component libraries that scale with the product.' },
+  { label: "MVPs & SaaS", desc: "First versions of software products, from auth and billing to the core product loop." },
+  { label: "Pitch Decks", desc: "Narrative, design and financial models for seed and Series A rounds." },
+  { label: "AI Products", desc: "LLM-powered workflows and automation built into real business processes." },
+  { label: "Launch Sites & Brand", desc: "Visual identity and motion-rich websites for product launches." },
 ];
 
 export default function WorkPage() {
@@ -21,20 +19,12 @@ export default function WorkPage() {
           Our Work
         </h1>
         <p className="text-lg" style={{ color: 'rgba(255,255,255,0.5)' }}>
-          We let the results speak.
+          Built with the same care we bring to client work.
         </p>
       </div>
 
       <p className="mb-8 leading-relaxed text-base" style={{ color: 'rgba(255,255,255,0.6)' }}>
-        Every project we take on is built with the same level of care — whether it's a single landing page
-        or a full SaaS platform. We don't cut corners on any engagement. Our clients come back because
-        the work holds up over time.
-      </p>
-
-      <p className="mb-14 leading-relaxed text-base" style={{ color: 'rgba(255,255,255,0.6)' }}>
-        Due to confidentiality agreements with our clients, we don't publicly showcase all of our portfolio.
-        If you'd like to see work relevant to your specific project type, reach out and we'll share
-        relevant examples directly.
+        We take on a small number of engagements at a time, so every founder gets senior attention. Client work is covered by confidentiality agreements, so we share relevant case examples privately. Reach out and we will send work that matches your product and stage. Two of our products, Anamnezis and Althea Neuro & Longevity Care, are showcased on the homepage.
       </p>
 
       <div className="flex flex-col gap-5 mb-14">

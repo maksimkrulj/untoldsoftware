@@ -2,17 +2,17 @@ import { Link } from 'react-router-dom';
 import PageWrapper from './PageWrapper';
 
 const capabilities = [
-  { title: 'Consumer Apps', desc: 'Polished iOS & Android apps that users actually want to open.' },
-  { title: 'Enterprise & B2B Tools', desc: 'Field apps, reporting tools, and internal mobile platforms.' },
-  { title: 'E-commerce Apps', desc: 'Mobile storefronts with native checkout and push notification flows.' },
-  { title: 'Real-time Applications', desc: 'Chat, live tracking, and collaborative features with WebSocket support.' },
-  { title: 'Push Notifications', desc: 'Engagement campaigns, transactional alerts, and in-app messaging.' },
-  { title: 'App Store Deployment', desc: 'We handle the full submission process for both App Store and Play Store.' },
+  { title: "Narrative & Positioning", desc: "Problem, insight, wedge and vision, structured the way investors read decks." },
+  { title: "Deck Design", desc: "Custom slides, charts and diagrams, delivered in Figma, Keynote and PDF." },
+  { title: "Financial Model", desc: "Revenue, unit economics and a use-of-funds plan that holds up to questions." },
+  { title: "Market Sizing", desc: "TAM, SAM and SOM built bottom-up, with sources you can defend." },
+  { title: "Demo & Product Walkthrough", desc: "A short product video or clickable prototype that makes the pitch tangible." },
+  { title: "Investor Q&A Prep", desc: "The hard questions, rehearsed before you are in the room." },
 ];
 
-const stack = ['React Native', 'Expo', 'TypeScript', 'Zustand', 'Firebase', 'Supabase', 'Reanimated', 'REST & GraphQL'];
+const stack = ["Pitch deck (PDF, Keynote, Figma)", "One-pager", "Financial model", "Demo video", "Data room structure", "Investor Q&A brief"];
 
-export default function MobileApps() {
+export default function PitchDecks() {
   return (
     <PageWrapper>
       <div className="flex flex-col gap-3 mb-14">
@@ -20,21 +20,19 @@ export default function MobileApps() {
           Services
         </span>
         <h1 className="font-bold tracking-tight" style={{ fontSize: 'clamp(2rem, 5vw, 3rem)' }}>
-          Mobile Apps
+          Pitch Decks
         </h1>
         <p className="text-lg" style={{ color: 'rgba(255,255,255,0.5)' }}>
-          Cross-platform apps for iOS & Android. One codebase, zero compromise.
+          The story, the numbers, the ask — designed to raise.
         </p>
       </div>
 
       <p className="mb-14 leading-relaxed text-base" style={{ color: 'rgba(255,255,255,0.6)' }}>
-        We build native-quality mobile applications using React Native — shipping to both iOS and Android
-        from a single codebase without sacrificing performance or feel. From your first MVP to a scaled
-        production app, we cover design, development, testing, and store deployment end to end.
+        A pitch deck is a product too. We work with founders to sharpen the narrative, design every slide to a premium standard, and back it with the financial model and market logic investors will probe. Built for seed and Series A conversations with funds in Germany, the Netherlands, the UK, the Nordics, Switzerland and beyond.
       </p>
 
       <div className="flex flex-col gap-5 mb-14">
-        <h2 className="text-lg font-semibold text-white">What we build</h2>
+        <h2 className="text-lg font-semibold text-white">What we deliver</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {capabilities.map(c => (
             <div
@@ -50,7 +48,7 @@ export default function MobileApps() {
       </div>
 
       <div className="flex flex-col gap-4 mb-14">
-        <h2 className="text-lg font-semibold text-white">Tech stack</h2>
+        <h2 className="text-lg font-semibold text-white">Deliverables</h2>
         <div className="flex flex-wrap gap-2">
           {stack.map(t => (
             <span
@@ -69,7 +67,7 @@ export default function MobileApps() {
         className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl text-sm font-semibold"
         style={{ background: '#fff', color: '#000' }}
       >
-        Start a project →
+        Book an intro call →
       </a>
     </PageWrapper>
   );

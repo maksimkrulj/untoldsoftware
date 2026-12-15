@@ -48,24 +48,24 @@ const GlobeIcon = () => (
 
 const services = [
   {
-    title: 'Web Applications',
+    title: 'MVP Development',
     description:
-      'Custom web apps built for scale. From dashboards to SaaS platforms, we engineer fast, reliable, and beautiful products.',
-    tags: ['React', 'Next.js', 'Node.js', 'PostgreSQL'],
+      'Production-grade first versions of your product — web, mobile and AI — built by a senior team with clean architecture that survives due diligence.',
+    tags: ['React', 'React Native', 'Node.js', 'AI'],
     icon: <WebIcon />,
   },
   {
-    title: 'Mobile Apps',
+    title: 'Pitch Decks',
     description:
-      'Native and cross-platform mobile experiences. iOS & Android apps that feel premium and perform flawlessly.',
-    tags: ['React Native', 'Swift', 'Kotlin', 'Expo'],
+      'Narrative, design, financial model and demo — a fundraising story investors in Berlin, Amsterdam and London want to forward.',
+    tags: ['Narrative', 'Design', 'Financial Model', 'Demo'],
     icon: <MobileIcon />,
   },
   {
-    title: 'Websites & Landing Pages',
+    title: 'Launch Websites & Design',
     description:
-      'Conversion-focused websites with stunning design. Built to impress, optimised to convert.',
-    tags: ['Design', 'Animation', 'SEO', 'Performance'],
+      'Brand, product design and a motion-rich launch site that makes your startup look funded from day one.',
+    tags: ['Brand', 'Figma', 'Animation', 'SEO'],
     icon: <GlobeIcon />,
   },
 ];
@@ -252,7 +252,7 @@ export default function Services() {
 
           <div style={{ fontSize: 'clamp(1.75rem, 4vw, 3.25rem)', fontFamily: 'Inter, sans-serif' }}>
             <SplitText
-              text="Services built for the modern web."
+              text="Everything you need to launch and raise."
               tag="h2"
               className="font-bold tracking-tight text-white"
               splitType="words"

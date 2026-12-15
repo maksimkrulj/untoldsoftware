@@ -155,7 +155,7 @@ export default function Hero() {
           style={{ fontSize: 'clamp(2.5rem, 6vw, 5rem)', fontFamily: 'Inter, sans-serif' }}
         >
           <SplitText
-            text="We build digital products that matter."
+            text="From idea to investor-ready."
             tag="h1"
             className="text-white font-bold leading-tight tracking-tight"
             splitType="words"
@@ -176,7 +176,7 @@ export default function Hero() {
               fontFamily: 'Inter, sans-serif',
             }}
           >
-            From sleek websites to powerful mobile apps — we craft premium digital experiences for ambitious brands.
+            We build MVPs and pitch decks for startups across Western Europe — senior-led, fast, and made to raise.
           </p>
         </AnimatedContent>
 
@@ -196,7 +196,7 @@ export default function Hero() {
                 handleUnMagnetic(btn1Ref.current);
               }}
             >
-              Start a project
+              Book an intro call
             </a>
             <a
               ref={btn2Ref}
